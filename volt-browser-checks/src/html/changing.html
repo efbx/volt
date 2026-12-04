@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Changing</title>
+<button id="enabled-late" disabled>Enabled late</button>
+<p id="output"></p>
+<div style="position: relative; width: 200px; height: 40px">
+  <button id="covered" style="width: 200px; height: 40px">Covered</button>
+  <div id="cover" style="position: absolute; inset: 0"></div>
+</div>
+<button id="hidden" style="visibility: hidden">Hidden</button>
+<div id="cover-removed-late" style="position: fixed; inset: 0 0 50% 0; background: #fff"></div>
+<script>
+  document.getElementById("enabled-late").addEventListener("click", function () {
+    document.getElementById("output").textContent = "clicked";
+  });
+  setTimeout(function () {
+    document.getElementById("enabled-late").disabled = false;
+  }, 300);
+  setTimeout(function () {
+    var added = document.createElement("p");
+    added.id = "added-late";
+    added.textContent = "Added late";
+    document.body.appendChild(added);
+  }, 400);
+  setTimeout(function () {
+    document.getElementById("cover-removed-late").remove();
+  }, 600);
+</script>

@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Scripts</title>
+<button id="start">Start</button>
+<script>
+  window.later = function (wait, value) {
+    return new Promise(function (done) {
+      setTimeout(function () {
+        done(value);
+      }, wait);
+    });
+  };
+  window.refuse = function () {
+    return Promise.reject(new Error("refused"));
+  };
+  document.addEventListener("ping", function (event) {
+    document.title = "ping " + event.detail;
+  });
+</script>

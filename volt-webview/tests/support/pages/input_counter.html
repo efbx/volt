@@ -1,0 +1,13 @@
+<title>input-counter</title>
+<body style="margin: 0; height: 100vh">
+<input id="box">
+<script>
+  window.clicks = 0;
+  window.keys = 0;
+  addEventListener("mousedown", function () {
+    window.clicks += 1;
+  });
+  addEventListener("keydown", function () {
+    window.keys += 1;
+  });
+</script>

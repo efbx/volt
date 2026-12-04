@@ -1,0 +1,9 @@
+<title>pickers</title>
+<input id="file" type="file">
+<input id="colour" type="color">
+<script>
+  var cancelled = 0;
+  document.getElementById("file").addEventListener("cancel", function () {
+    cancelled += 1;
+  });
+</script>

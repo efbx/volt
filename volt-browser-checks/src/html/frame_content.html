@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Frame content</title>
+<input name="original">
+<button id="copy">Copy</button>
+<p id="output"></p>
+<script>
+  document.getElementById("copy").addEventListener("click", function () {
+    document.getElementById("output").textContent = document.querySelector("input").value;
+  });
+</script>

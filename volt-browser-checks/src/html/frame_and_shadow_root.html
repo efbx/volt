@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Frame and shadow root</title>
+<iframe id="frame" src="/frame-content" width="300" height="120"></iframe>
+<div id="shadow-host"></div>
+<script>
+  var root = document.getElementById("shadow-host").attachShadow({ mode: "open" });
+  root.innerHTML = '<button id="press">Press</button><span id="output"></span>';
+  root.getElementById("press").addEventListener("click", function () {
+    root.getElementById("output").textContent = "pressed";
+  });
+</script>
